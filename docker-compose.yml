@@ -1,0 +1,42 @@
+version: "3.9"
+services:
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: fairrent-api
+    environment:
+      - API_HOST=0.0.0.0
+      - API_PORT=8000
+      - CORS_ORIGINS=*
+    ports:
+      - "8000:8000"
+    depends_on: []
+    restart: unless-stopped
+
+  # Reserved services for later phases
+  # postgres:
+  #   image: postgres:16
+  #   environment:
+  #     POSTGRES_DB: fairrent
+  #     POSTGRES_USER: fairrent
+  #     POSTGRES_PASSWORD: changeme
+  #   ports:
+  #     - "5432:5432"
+  #   volumes:
+  #     - pgdata:/var/lib/postgresql/data
+  #   restart: unless-stopped
+
+  # opensearch:
+  #   image: opensearchproject/opensearch:2.14.0
+  #   environment:
+  #     - discovery.type=single-node
+  #     - plugins.security.disabled=true
+  #     - OPENSEARCH_JAVA_OPTS=-Xms512m -Xmx512m
+  #   ports:
+  #     - "9200:9200"
+  #     - "9600:9600"
+  #   restart: unless-stopped
+
+volumes:
+  pgdata:
